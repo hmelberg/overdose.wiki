@@ -1,0 +1,5 @@
+In the late nineties the number of injecting addicts in Norway was estimated to be somewhere around 11 000 (xx ref). While some of these injected substances other than opiates (e.g., amphetamines), the number of heroin users was estimated to be in the same vicinity.
+
+Around the turn of the century, opiate maintenance treatment (OMT) programs were gradually phased in. The number of patients given OMT increased rapidly, eventually enrolling more than 7 000 patients (xx ref). While OMT has been found, in Norwegian as well as other data, to substantially reduce the risk of overdose deaths (e.g., with around 50%) - the total number of overdose deaths in Norway remained high and showed little change.
+
+This project aims to develop a micro-simulation that can be used to explore different ways in which this outcome could be explained.
