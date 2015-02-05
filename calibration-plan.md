@@ -4,4 +4,4 @@ While this is likely to change over time as we develop the model, an initial gue
  2. **Add OMT.**
     1. Calibrate the transfers between the states so that the growth of members within the different states are plausible and consistent with what was observed.
     1. See what the model would predict in terms of mortality and overdose deaths as a result
-    1. Define a set of hypotheses for how overdose mortality could remain high, and model these as separate simulation specifications. Examine how they would play out and affect the system, and to what extent the resulting effects can be examined in empirical data.
+    1. Define a set of hypotheses for how overdose mortality could remain high, and model these as separate scenarios (e.g., sets of specified risk functions and parameter values). Examine how they would play out and affect the system, and to what extent the outcome has observable implications that can be confronted with data.
