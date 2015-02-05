@@ -1,15 +1,20 @@
-The simulation consists of objects at three levels. Starting from the bottom:
+The simulation consists of different classes of objects:
 
-1. **Individuals:** Individuals are characterized by their age and their history (their recent use level and which states they have been in). These objects have methods that determine their risk of overdose death, non-overdose death, and their current use level.
-1. **States:** A state contains a set of individuals residing in that state. These individuals may also appear in one of the other sets within the state: The set of individuals that have died in the current period, the set of individuals that have died from OD in the current period, and the set of individuals that will shift to each of the other states at the end of the current period. Each state also affects use levels and the risks associated with any use level (e.g., in OMT a high level of use will have a lower risk of overdose). Each state has methods to identify who will be transferred to other states, as well as methods for updating the individuals. In practice, all individuals will be allocated across the three subclasses of States:
-  * **NoTreatment** - Users who have never received, or who have exited from, treatment.
-  * **DrugFreeTreatment** - Users who receive "traditional" forms of treatment for substance use
-  * **OMT** - Users receiving some form of medication meant to replace their use of heroin.
- **Society.** The society contains the three states. It also contains methods for introducing new users into society (recruitment), for initializing the society, and for running the society and outputting simulation results.
+1. **Individuals:** Individuals are objects that contain the present state and attributes of a single user, as well as their history within the simulation. Individuals are characterised by their age and their history: The states they have inhabited, the overdoses they have survived, and their use level histories. Logged outcome information will primarily be drawn from these.
+1. **States:** States are objects that contain information on the current and past attributes of states, in so far as these may affect the different risks faced by the individual. For instance: If transmission of "safe use tips" is important, the age distribution or use experience of non-treated individuals may affect the risks of use for new users. If the number of individuals in OMT shifts demand and supply of different substances in the illicit market, this would influence the risks faced by those outside of treatment. There will be three subclasses of States:
+  * **NoTreatment**
+  * **DrugFreeTreatment**
+  * **OMT**
+* **Risk** Risks are objects that specify a specific type of risk. The have methods for returning the risk, and for returning the realised result (e.g., calculating an individual's risk of death and drawing a random number to see if the risk is realised). They have an important attribute in the form of a list of free parameters, which list the arguments that need to be specified to the risk-method in order for the risk to be calculated.
+* **Society.** The society is the top level object. It contains:
+    * *The three states*
+    * *The individuals*
+    * *Scenario methods* for constructing a new scenario, selecting a pre-existing scenario, or saving a constructed scenario
+    * *Output methods* for displaying various results
+    * *Argument slider methods* for creating argument sliders that adjust the free arguments of the risk objects. In this way, the impact of the different free arguments can be quickly examined in an intuitive way.
+
 
  While this set-up has a certain level of complexity, it should hopefully make the final simulation model clean, easy to run, and easy to maintain.
- * Methods for initializing and running a simulation, outputting and visualizing results, etc. are in the Society state.
- * Modelling of (partly) observable shifts between the three states is handled at the state level. Since the individuals are held in a set within the state, the state-transfer risks are free to depend on any set of individual characteristics - but they are still methods of the state-object.
- * Modelling of use trajectories, heterogeneity in use, and death and overdose risks is modelled within the individual object. Updates are called from the state within which an individual resides, and the name of this state is passed along so that use and mortality risks are influenced by the current state.
-
- Note that the transfer risks from NoTreatment and DrugFreeTreatment into OMT has to be particularly flexibly, as we will need to model movements of users throughout a period in which OMT became gradually more available (age limits, waiting lines etc)
+ * Methods for initializing and running simulations, adjusting, outputting and visualizing results, etc. are in the Society state.
+ * Individuals and state objects log the present state and history of any specific simulation run.
+ * Risk objects specify all the substantial modelling assumptions, in a format that makes it easy to specify and refer to different sets of assumptions (functional forms and argument values).
